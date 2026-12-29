@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a0533, #650d89, #ff4b91);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 35px 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    color: #ffe66d;
+    text-shadow: 0 0 15px #ffcc00;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ffcc00; }
+    to { text-shadow: 0 0 30px #ff4b91; }
+}
+
+.name {
+    font-size: clamp(2rem, 7vw, 3rem);
+    color: #ffb6d9;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.cake {
+    font-size: clamp(5rem, 20vw, 8rem);
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 20px auto;
+    max-width: 450px;
+}
+
+button {
+    background: linear-gradient(45deg, #ff4081, #ff9800);
+    border: none;
+    color: white;
+    padding: 14px 25px;
+    margin: 10px 5px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    font-size: 1.3rem;
+    color: #ffe66d;
+    line-height: 1.6;
+    animation: appear 1s ease;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 15px;
+    }
+
+    .message {
+        font-size: 1rem;
+    }
+
+    button {
+        width: 90%;
+        max-width: 260px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday! 🎉</h1>
+
+    <div class="name">Dear Bestie ❤️</div>
+
+    <div class="cake">🎂</div>
+
+    <div class="message">
+        Wishing you a day filled with endless happiness,
+        beautiful memories, lots of laughter and unlimited love! 💖
+
+        <br><br>
+
+        May all your dreams come true and may this new
+        year of your life be your best one yet! ✨
+    </div>
+
+    <button onclick="celebrate()">
+        🎊 Celebrate!
+    </button>
+
+    <button onclick="showSurprise()">
+        🎁 Open Your Surprise
+    </button>
+
+    <div id="surprise">
+        💝 You are truly special! 💝
+        <br>
+        Never stop smiling, keep shining,
+        and always stay amazing! 🌟
+        <br><br>
+        Lots of love! ❤️
+    </div>
+
+    <div class="footer">
+        Made with ❤️ Just for You!
+    </div>
+
+</div>
+
+<script>
+
+// Confetti celebration
+function celebrate() {
+    const duration = 5 * 1000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            spread: 100,
+            startVelocity: 35,
+            origin: {
+                x: Math.random(),
+                y: Math.random() - 0.2
+            }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+
+    // Big confetti blast
+    confetti({
+        particleCount: 200,
+        spread: 160,
+        origin: { y: 0.6 }
+    });
+}
+
+// Surprise message
+function showSurprise() {
+    const surprise = document.getElementById("surprise");
+
+    surprise.style.display = "block";
+
+    celebrate();
+}
+
+// Automatic confetti on page load
+window.onload = function() {
+    setTimeout(celebrate, 800);
+};
+
+</script>
+
+</body>
+</html>
